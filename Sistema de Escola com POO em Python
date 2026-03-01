@@ -1,0 +1,57 @@
+# Sistema de Escola
+
+class Escola():
+  def __init__(self, nome, idade, status):
+    self.nome = nome
+    self.idade = idade
+    self.status = status
+
+  def apresentar(self):
+    print(f'Meu nome é {self.nome}')
+
+  def verificar_status(self):
+    print(f'Status: {"Ativo" if self.status else "Inativo"}')
+
+class Aluno(Escola):
+  def __init__(self, nome, idade, status, ano):
+    super(). __init__(nome, idade, status)
+    self.ano = ano
+
+  def apresentar(self):
+    super().apresentar()
+    print('Eu sou um aluno da escola')
+
+
+class Professor(Escola):
+  def __init__(self, nome, idade, status, materia):
+    super(). __init__(nome, idade, status)
+    self.materia = materia
+
+  def apresentar(self):
+    super().apresentar()
+    print('Eu sou um professor da escola')
+
+
+class Assistente(Escola):
+  def __init__(self, nome, idade, status, bloco):
+    super(). __init__(nome, idade, status)
+    self.bloco = bloco
+
+  def apresentar(self):
+    super().apresentar()
+    print('Eu sou um assitente da escola')
+
+
+aluno1 = Aluno(nome='Marcos', idade=12, status=True , ano=8)
+professor1 = Professor(nome='Roberto', idade=34, status=True, materia='Geometria')
+assistente1 = Assistente(nome='Maria', idade=25, status=False, bloco='A')
+
+
+aluno1.apresentar()
+aluno1.verificar_status()
+
+professor1.apresentar()
+professor1.verificar_status()
+
+assistente1.apresentar()
+assistente1.verificar_status()
